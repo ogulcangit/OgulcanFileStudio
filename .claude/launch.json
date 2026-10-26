@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ofs-server",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["server/src/index.ts"],
+      "port": 7420
+    },
+    {
+      "name": "ofs-server-fake-engine",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["server/src/index.ts", "--engine", "server/scripts/fake-engine.ts"],
+      "port": 7420
+    },
+    {
+      "name": "ofs-dev",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["scripts/dev.ts"],
+      "port": 5173
+    }
+  ]
+}

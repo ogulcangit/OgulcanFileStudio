@@ -1,0 +1,43 @@
+[package]
+name = "ofs"
+version = "0.1.0"
+edition = "2024"
+description = "OgulcanFileStudio engine: media scanning, duplicate detection, quality ranking and verified compression"
+license = "MIT"
+
+[[bin]]
+name = "ofs"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+blake3 = "1.8.7"
+clap = { version = "4.6.7", features = ["derive"] }
+crossbeam-channel = "0.5.17"
+fast-ssim2 = "0.9.0"
+filetime = "0.2.29"
+globset = "0.4.20"
+image = { version = "0.25.10", default-features = false, features = ["png", "gif", "webp", "tiff", "bmp", "ico", "tga", "pnm", "hdr", "exr", "qoi", "dds", "jpeg"] }
+jpeg-decoder = "0.3.2"
+jwalk = "0.9.0"
+kamadak-exif = "0.6.1"
+memmap2 = "0.9.12"
+mozjpeg = "0.10.13"
+mozjpeg-sys = { version = "2.2.3", default-features = false }
+oxipng = { version = "10.2.1", default-features = false, features = ["parallel"] }
+rayon = "1.12.0"
+rusqlite = { version = "0.41.0", features = ["bundled"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+trash = "5.2.9"
+xxhash-rust = { version = "0.8.19", features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 2

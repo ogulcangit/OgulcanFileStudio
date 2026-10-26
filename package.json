@@ -1,0 +1,16 @@
+{
+  "name": "ogulcan-file-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "setup": "bun install && bun run build:engine && bun run build:web",
+    "build:engine": "cargo build --release --manifest-path engine/Cargo.toml",
+    "build:web": "cd web && bun run build",
+    "dev": "bun scripts/dev.ts",
+    "start": "bun server/src/index.ts",
+    "seed:fake": "bun server/scripts/seed-fake.ts",
+    "typecheck": "cd server && bun run typecheck && cd ../web && bun run typecheck"
+  }
+}

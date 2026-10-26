@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+data/
+testdata/
+engine/target/
+*.log
+.DS_Store
+Thumbs.db
