@@ -42,7 +42,7 @@ const distRoot = resolve(config.webDist);
 const NOT_BUILT_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>OgulcanFileStudio</title>
 <style>body{background:#0c0d10;color:#d7dae0;font:14px/1.6 system-ui,Segoe UI,sans-serif;display:grid;place-items:center;height:100vh;margin:0}
 code{background:#1b1e24;padding:2px 6px;border-radius:4px}</style></head>
-<body><div><h2>UI not built</h2><p>Run <code>bun run build:web</code> (or <code>bun run dev</code> for the dev server on :5173).</p>
+<body><div><h2>UI not built</h2><p>Run <code>bun run build:web</code> (or <code>bun run dev</code> for the dev server on :9541).</p>
 <p>The API is up at <code>/api/health</code>.</p></div></body></html>`;
 
 function serveStatic(pathname: string): Response {

@@ -5,7 +5,7 @@ Three parts, one SQLite database:
 | Part | Tech | Owns |
 |------|------|------|
 | `engine/` | Rust, binary `ofs` (`engine/target/release/ofs.exe`) | Walking, hashing, media analysis, duplicate grouping, quality ranking, thumbnails, removal (quarantine/recycle/delete), compression. **All heavy work.** Creates and migrates the DB schema. |
-| `server/` | Bun + TypeScript (`bun:sqlite`) | Local HTTP API on `http://127.0.0.1:7420`. Reads the DB, writes only small user decisions (`files.decision`, `groups.status`, `jobs`), spawns `ofs` for every heavy operation, relays its JSON-line events over SSE, serves thumbnails/media and the built UI. |
+| `server/` | Bun + TypeScript (`bun:sqlite`) | Local HTTP API on `http://127.0.0.1:9540`. Reads the DB, writes only small user decisions (`files.decision`, `groups.status`, `jobs`), spawns `ofs` for every heavy operation, relays its JSON-line events over SSE, serves thumbnails/media and the built UI. |
 | `web/` | React 19 + Tailwind CSS v4 + Vite | The UI. Talks only to the server API. |
 
 Data directory (default `<repo>/data/`, gitignored): `ofs.db`, `thumbs/`, `settings.json`, `logs/`.
@@ -177,7 +177,7 @@ CREATE TABLE jobs (                  -- written by the server only
 
 Server write rules: use `PRAGMA busy_timeout=5000`; only touch `files.decision`, `groups.status`, `groups.reclaim_bytes` (recompute after decision changes), and `jobs`. Never run two engine jobs that write the DB at the same time — the server keeps one job queue (thumbs-on-demand may run alongside).
 
-## 4. Server HTTP API (`http://127.0.0.1:7420`, JSON unless noted)
+## 4. Server HTTP API (`http://127.0.0.1:9540`, JSON unless noted)
 
 | Method & path | Body / query | Response |
 |---|---|---|

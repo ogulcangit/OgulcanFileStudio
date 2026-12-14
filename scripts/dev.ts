@@ -1,15 +1,18 @@
 #!/usr/bin/env bun
-// bun run dev — API server with --watch (127.0.0.1:7420) + Vite dev server (127.0.0.1:5173, proxies /api).
+// bun run dev — API server with --watch (127.0.0.1:9540) + Vite dev server (127.0.0.1:9541, proxies /api).
 // Extra args are passed to the server, e.g. `bun run dev --engine server/scripts/fake-engine.ts`.
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
 const extra = process.argv.slice(2);
+const portFlag = extra.indexOf("--port");
+const portArg = extra.find((a) => a.startsWith("--port="))?.slice("--port=".length) ?? (portFlag >= 0 ? extra[portFlag + 1] : undefined);
+const apiPort = portArg ?? process.env.OFS_PORT ?? "9540";
 const procs = [
-  { name: "server", color: "\x1b[36m", cmd: ["bun", "--watch", "src/index.ts", ...extra], cwd: join(root, "server") },
-  { name: "web", color: "\x1b[35m", cmd: ["bun", "run", "dev"], cwd: join(root, "web") },
+  { name: "server", color: "\x1b[36m", cmd: ["bun", "--watch", "src/index.ts", ...extra], cwd: join(root, "server"), env: process.env },
+  { name: "web", color: "\x1b[35m", cmd: ["bun", "run", "dev"], cwd: join(root, "web"), env: { ...process.env, OFS_API: `http://127.0.0.1:${apiPort}` } },
 ].map((p) => {
-  const child = Bun.spawn(p.cmd, { cwd: p.cwd, stdout: "pipe", stderr: "pipe", stdin: "ignore", env: process.env });
+  const child = Bun.spawn(p.cmd, { cwd: p.cwd, stdout: "pipe", stderr: "pipe", stdin: "ignore", env: p.env });
   const prefix = `${p.color}[${p.name}]\x1b[0m `;
   const pipe = async (stream: ReadableStream<Uint8Array>, out: NodeJS.WriteStream) => {
     const dec = new TextDecoder();
@@ -50,4 +53,4 @@ for (const p of procs) {
     }
   });
 }
-console.log("dev: API http://127.0.0.1:7420 · UI http://127.0.0.1:5173");
+console.log(`dev: API http://127.0.0.1:${apiPort} · UI http://127.0.0.1:9541`);

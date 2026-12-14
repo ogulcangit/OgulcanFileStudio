@@ -48,7 +48,7 @@ const dataDir = resolve(REPO_ROOT, process.env.OFS_DATA_DIR ?? fileConfig.dataDi
 
 export const config = {
   host: "127.0.0.1",
-  port: envPort && Number.isFinite(envPort) ? envPort : typeof fileConfig.port === "number" ? fileConfig.port : 7420,
+  port: envPort && Number.isFinite(envPort) ? envPort : typeof fileConfig.port === "number" ? fileConfig.port : 9540,
   dataDir,
   dbPath: join(dataDir, "ofs.db"),
   thumbsDir: join(dataDir, "thumbs"),
